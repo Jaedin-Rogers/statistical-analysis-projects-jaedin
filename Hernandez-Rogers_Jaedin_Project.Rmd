@@ -1,0 +1,155 @@
+---
+title: "Hernandez-Rogers_Jaedin_Project"
+author: "Jaedin Hernandez"
+date: "`r Sys.Date()`"
+output: pdf_document
+editor_options: 
+  markdown: 
+    wrap: 72
+---
+
+## 1. NameGame Problem
+
+```{R}
+#Set working directory
+
+
+name_game<-read.csv("namegame.csv")
+aovNameGame<-aov(Recall~Method, data=name_game)
+aovNameGame
+SummaryStatsNG<-summary(aovNameGame)
+SummaryStatsNG
+TukeyHSD(aovNameGame, conf.level=0.95)
+SummaryStatsNG<-summary(aovNameGame)
+SummaryStatsNG
+```
+
+## Results
+
+H0: $\mu_1$ = $\mu_2$ = $\mu_3$
+
+H1: At least two means differ
+
+A)  Our calculated P-value(0.000687)\<alpha(0.05) thus we reject H0 as
+    there is sufficiant evidence that the mean percentages of names
+    recalled differ for the three retrieval methods.
+
+B)  Using the T-method, we can conclude that there is a difference
+    between the Pairwise and Elaborate methods, as well as the Simple
+    and Pairwise methods.
+
+## 2. GPA Statiscs problem
+
+```{R}
+gpa_stats<-read.csv("gpa.csv")
+aovGpaStats<-aov(GPA~Class, data=gpa_stats)
+aovGpaStats
+SummaryStatsGPA<-summary(aovGpaStats)
+SummaryStatsGPA
+```
+
+## Results
+
+H0: $\mu_1$ = $\mu_2$ = $\mu_3$
+
+H1: At least two means differ
+
+A)  Our calculated P-Pvalue(0.0247)\>alpha(0.01) thus we do not reject
+    H0 as there is not evidence of differences among the three
+    socioeconomic classes and their GPA.
+
+B)  There is no need to run a multiple comparisons T test due to our
+    ANOVA test providing no evidence of differences between the
+    populations.
+
+## 3. Margarine Problem
+
+```{R}
+margarine<-read.csv("margarine.csv")
+aovMargarine<-aov(PAPFUA~Type, data=margarine)
+aovMargarine
+SummaryStatsMargarine<-summary(aovMargarine)
+SummaryStatsMargarine
+TukeyHSD(aovMargarine, conf.level=0.90)
+```
+
+## Results
+
+H0: $\mu_1$ = $\mu_2$ = $\mu_3$ = $\mu_4$ = $\mu_5$ = $\mu_6$
+
+H1: At least two means differ
+
+A)  Our calculated P-value(1.74e-12)\<alpha=0.10 thus we reject H0 as
+    there is evidence of differences among the mean PAPFUA percentages
+    for the six brands of margarine.
+
+B)  Using the T-method, we can confirm that there is a significant
+    difference in mean PAPFUA between all brands except Chiffon-Blue
+    Bonnet, Imperial-Blue Bonnet, Imperial-Chiffon, Parkay-Chiffon, and
+    Mazola-Fleischman.
+
+## 4. Real Estate Problem
+
+```{R}
+RealEstate<-read.csv("tampalms.csv")
+SalePrice <-RealEstate[,2]
+AppraisedValue <-RealEstate[,1]
+cor(AppraisedValue,SalePrice)
+fit<- lm(SalePrice~AppraisedValue)
+summary(fit)
+plot(AppraisedValue,SalePrice)
+abline(fit, col="red")
+anova(fit)
+#Estimate mean sale of property appraised at $300,000
+z=300.000
+SP<- 20.94193+1.06873*z
+SP
+```
+
+## Results
+
+A)  Our r=0.9722849\>0.8 there appears to be a strong linear
+    relationship between the sale price and total appraised value of
+    1999 Tampa properties.
+
+B)  The equation for our simple linear regression model is:
+    $\hat{y}$=20.94193+1.06873x.
+
+C)  For every 1 thousand dollar increase in appraisal value, we expect
+    the sales price to increase by \$1,068.73.
+
+D)  Our intercept=20.94193 tells us that when the appraisal value equals
+    zero, we can expect a sale value of \$20,941.93.
+
+E)  $H_{0}$: $\beta_{1}$=0 $H_{A}$: $\beta_{1}$ not =0 TS: t=39.452
+    P-Value=0 There is sufficient evidence that the linear relationship
+    between sale price and total appraised value explains the
+    variability of the sale price.
+
+F)  The estimated mean sale price of a property appraised at \$300,000
+    is approximately \$341,561
+
+## 5. Wine Problem
+
+```{R}
+Wine<-read.csv("wine.csv")
+Tannin<- Wine[,1]
+Astringency<- Wine[,2]
+plot(Tannin, Astringency)
+fit<- lm(Astringency~Tannin)
+abline(fit, col="red")
+summary(fit)
+confint(fit, level=0.95)
+```
+
+## Results
+
+A)  Yes it appears that a simple linear regression modle is a good fit
+    as it appears to go in a consistant positive linear direction.
+B)  The equation for our simple linear regression model is:
+    $\hat{y}$=-1.5846+2.5849x.
+C)  83.73% of the variation in perceived astringency can be explained by
+    the concentration of tannin.
+D)  We are 95% confident that the slope is between 2.160067 and
+    3.009823. Since the interval contains only positive values, there is
+    evidence of a positive linear relationship.
